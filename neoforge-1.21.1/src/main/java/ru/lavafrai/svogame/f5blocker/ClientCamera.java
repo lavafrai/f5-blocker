@@ -11,18 +11,28 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 @EventBusSubscriber(modid = F5Blocker.ID, value = Dist.CLIENT)
 public final class ClientCamera {
     private static byte mode = F5Blocker.State.FREE;
+    private static boolean managed;
 
     public static boolean isBlocked() {
         return mode == F5Blocker.State.LOCKED;
     }
 
+    /** Use the server's vanilla flag, independent of the local Reduced Debug Info option and F5 exemptions. */
+    public static boolean isDebugRestricted() {
+        if (!managed) return false;
+        var client = Minecraft.getInstance();
+        return client.player != null && !client.hasSingleplayerServer() && client.player.isReducedDebugInfo();
+    }
+
     static void accept(byte value) {
+        managed = true;
         mode = value;
         enforceCamera();
     }
 
     @SubscribeEvent
     public static void onLogout(ClientPlayerNetworkEvent.LoggingOut event) {
+        managed = false;
         mode = F5Blocker.State.FREE;
     }
 

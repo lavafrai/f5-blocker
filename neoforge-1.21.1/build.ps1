@@ -27,7 +27,7 @@ $classpath += (Get-Item -LiteralPath (Join-Path $Mods 'geckolib-neoforge-1.21.1-
 $sources = (Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'src\main\java') -Recurse -File -Filter '*.java').FullName
 $resources = Join-Path $PSScriptRoot 'src\main\resources'
 $classes = Join-Path $PSScriptRoot 'build\classes'
-$target = Join-Path $PSScriptRoot 'build\f5blocker-1.1.0-test.2-1.21.1-neoforge.jar'
+$target = Join-Path $PSScriptRoot 'build\f5blocker-1.1.0-test.3-1.21.1-neoforge.jar'
 New-Item -ItemType Directory -Path $classes -Force | Out-Null
 & javac -proc:none --release 21 -encoding UTF-8 -classpath ($classpath -join ';') -d $classes @sources
 if ($LASTEXITCODE -ne 0) { throw 'Compilation failed' }

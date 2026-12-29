@@ -4,10 +4,10 @@ license="All-Rights-Reserved"
 
 [[mods]]
 modId="f5blocker"
-version="1.1.0-test.2"
+version="1.1.0-test.3"
 displayName="F5 Blocker"
 authors="lava_frai"
-description="SvoCraft 2 test port. Server-controlled perspective limits, with optional SuperbWarfare vehicle driver and drone compatibility."
+description="SvoCraft server-controlled perspective and debug display limits, with optional SuperbWarfare vehicle driver and drone compatibility."
 
 [[mixins]]
 config="f5blocker.mixins.json"

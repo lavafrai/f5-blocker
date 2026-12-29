@@ -4,6 +4,6 @@
   "package": "ru.lavafrai.svogame.f5blocker.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": ["GameRulesAccess", "BooleanValueAccess"],
-  "client": ["OptionsMixin"],
+  "client": ["OptionsMixin", "DebugScreenOverlayMixin", "KeyboardHandlerMixin"],
   "injectors": { "defaultRequire": 1 }
 }
